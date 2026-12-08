@@ -82,7 +82,8 @@ footer{text-align:center;padding:40px 20px;color:#777;font-size:14px;border-top:
 <a href="#top" class="home">Voltar ao site</a></div></div>
 <script>
 const WHATSAPP="5598985005573";
-const LEADS_URL="https://formsubmit.co/ajax/matheus.etix@gmail.com"; // envia cada cadastro por e-mail
+const LEADS_URL="https://api.web3forms.com/submit"; // envia cada cadastro por e-mail (Web3Forms)
+const LEADS_KEY="026676c6-4b7d-4fc8-8385-20c2389993e1";
 let sent=false;
 const S=[
 {k:"nome",h:"É um prazer te receber aqui!",q:()=>"Como devemos te chamar?",p:"Digite seu nome e sobrenome",ac:"name"},
@@ -102,7 +103,7 @@ data[s.k]=v;if(++n<S.length)return draw();
 const btn=e.target.querySelector(".go");btn.disabled=true;btn.textContent="ENVIANDO...";sent=false;
 const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),8000);
 fetch(LEADS_URL,{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},
-body:JSON.stringify({_subject:"Novo diagnóstico: "+data.empresa,_template:"table",Nome:data.nome,WhatsApp:data.whats,Empresa:data.empresa,Instagram:data.instagram,"Funcionários":data.funcionarios})})
+body:JSON.stringify({access_key:LEADS_KEY,subject:"Novo diagnóstico: "+data.empresa,Nome:data.nome,WhatsApp:data.whats,Empresa:data.empresa,Instagram:data.instagram,"Funcionários":data.funcionarios})})
 .then(r=>r.json()).then(j=>{sent=String(j.success)==="true"}).catch(()=>{})
 .finally(()=>{clearTimeout(tm);btn.disabled=false;btn.textContent="PROSSEGUIR ›";(window.dataLayer=window.dataLayer||[]).push({event:"lead_diagnostico",envio_email:sent});location.hash="obrigado"})};
 $("back").onclick=()=>{if(n>0){n--;draw()}else location.hash="top"};
