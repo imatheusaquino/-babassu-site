@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1927c8"/><stop offset="1" stop-color="#0d1640"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/><circle cx="690" cy="80" r="200" fill="#00c8f8" opacity=".16"/>
+<rect x="215" y="45" width="370" height="290" rx="28" fill="#fff"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" font-weight="800"><text x="400" y="95" font-size="25" fill="#1927c8">ANÚNCIOS EM 2027</text><text x="400" y="165" font-size="66" fill="#0d1640">+2,9%</text><text x="400" y="200" font-size="23" fill="#0d1640">Google, em janeiro</text></g>
+<rect x="250" y="225" width="300" height="2" fill="#e3e6f5"/>
+<rect x="245" y="248" width="310" height="62" rx="31" fill="#00c8f8"/><text x="400" y="288" font-family="Arial,sans-serif" font-size="24" font-weight="800" text-anchor="middle" fill="#0d1640">CBS e IBS: março</text></svg>
